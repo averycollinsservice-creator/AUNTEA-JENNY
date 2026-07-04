@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUNTEA JENNY — Modern Oriental Tea, Soho London</title>
+<meta name="description" content="AUNTEA JENNY Soho — handcrafted bubble tea blending Shanghai tradition with modern flair. Order online or visit us on Rupert Street, London.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --boba-black:#241512;
+    --milk-cream:#F7ECDD;
+    --milk-cream-2:#EFE0C9;
+    --tea-amber:#C17A3D;
+    --tea-amber-dark:#8A5427;
+    --taro-purple:#7C5A8C;
+    --taro-purple-light:#A98CBB;
+    --yuzu-gold:#E3A857;
+    --yuzu-gold-dark:#C98A38;
+    --plum-deep:#3D2137;
+    --plum-deep-2:#2C1726;
+    --ink-soft:#4A362F;
+    --line:rgba(36,21,18,0.12);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:10px;
+    --shadow-soft:0 20px 50px -20px rgba(36,21,18,0.35);
+    --ff-display:'Fraunces', serif;
+    --ff-body:'Sora', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    font-family:var(--ff-body);
+    color:var(--boba-black);
+    background:var(--milk-cream);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  section{position:relative;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:var(--ff-body); font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    font-size:12.5px; color:var(--tea-amber-dark); display:inline-flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:2px; background:var(--yuzu-gold); display:inline-block; border-radius:2px;}
+  h1,h2,h3{font-family:var(--ff-display); font-weight:600; line-height:1.05; color:var(--boba-black);}
+  h2{font-size:clamp(30px,4vw,46px); letter-spacing:-0.01em;}
+  h3{font-size:22px;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:16.5px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font-family:var(--ff-body); font-weight:700; font-size:15px; letter-spacing:.01em;
+    padding:16px 30px; border-radius:100px; border:1.5px solid transparent; cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--yuzu-gold); color:var(--boba-black); box-shadow:0 10px 30px -10px rgba(227,168,87,0.7);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 16px 34px -12px rgba(227,168,87,0.85);}
+  .btn-ghost{background:transparent; border-color:rgba(247,236,221,0.55); color:var(--milk-cream);}
+  .btn-ghost:hover{background:rgba(247,236,221,0.12); transform:translateY(-2px);}
+  .btn-dark{background:var(--boba-black); color:var(--milk-cream);}
+  .btn-dark:hover{transform:translateY(-2px); box-shadow:0 14px 30px -14px rgba(36,21,18,0.6);}
+  .btn-outline-dark{background:transparent; border-color:var(--boba-black); color:var(--boba-black);}
+  .btn-outline-dark:hover{background:var(--boba-black); color:var(--milk-cream);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{background:rgba(247,236,221,0.92); backdrop-filter:blur(10px); padding:12px 32px; box-shadow:0 8px 30px -20px rgba(36,21,18,0.5);}
+  .logo{
+    font-family:var(--ff-display); font-weight:700; font-size:21px; letter-spacing:.02em;
+    color:var(--milk-cream); display:flex; flex-direction:column; line-height:1;
+    transition:color .35s ease;
+  }
+  header.scrolled .logo{color:var(--boba-black);}
+  .logo span{font-family:var(--ff-body); font-weight:600; font-size:9.5px; letter-spacing:.28em; text-transform:uppercase; color:var(--yuzu-gold); margin-top:4px;}
+  nav.main-nav{display:flex; align-items:center; gap:36px;}
+  nav.main-nav a{
+    font-size:14px; font-weight:600; color:rgba(247,236,221,0.88); position:relative; padding:4px 0;
+    transition:color .3s ease;
+  }
+  header.scrolled nav.main-nav a{color:var(--ink-soft);}
+  nav.main-nav a::after{content:""; position:absolute; left:0; bottom:-4px; width:0; height:2px; background:var(--yuzu-gold); transition:width .3s ease;}
+  nav.main-nav a:hover::after{width:100%;}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-cta .btn{padding:11px 22px; font-size:13.5px;}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; z-index:120;}
+  .burger span{width:26px; height:2px; background:var(--milk-cream); border-radius:2px; transition:.3s;}
+  header.scrolled .burger span{background:var(--boba-black);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh; position:relative; display:flex; align-items:center; overflow:hidden;
+    background:linear-gradient(180deg, var(--plum-deep-2) 0%, var(--plum-deep) 32%, var(--tea-amber-dark) 78%, var(--boba-black) 100%);
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 18% 8%, rgba(227,168,87,0.28), transparent 55%),
+      radial-gradient(ellipse at 85% 85%, rgba(124,90,140,0.4), transparent 60%);
+    pointer-events:none;
+  }
+  .pearls{position:absolute; inset:0; pointer-events:none;}
+  .pearl{
+    position:absolute; bottom:-60px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,0.35), rgba(36,21,18,0.9) 72%);
+    opacity:.85; animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0); opacity:0;}
+    8%{opacity:.85;}
+    100%{transform:translateY(-118vh) translateX(var(--drift,20px)); opacity:0;}
+  }
+  .hero-inner{position:relative; z-index:2; width:100%; padding:150px 28px 90px;}
+  .hero-grid{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;}
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px; background:rgba(247,236,221,0.1);
+    border:1px solid rgba(247,236,221,0.25); padding:8px 16px; border-radius:100px;
+    font-size:13px; font-weight:600; color:var(--milk-cream); margin-bottom:26px;
+  }
+  .hero-badge b{color:var(--yuzu-gold);}
+  .hero h1{
+    font-size:clamp(40px,5.6vw,70px); color:var(--milk-cream); letter-spacing:-0.015em; font-weight:600;
+  }
+  .hero h1 em{font-style:italic; color:var(--yuzu-gold); font-weight:500;}
+  .hero p.lede{
+    color:rgba(247,236,221,0.82); font-size:18px; max-width:520px; margin:22px 0 34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .hero-stats{display:flex; gap:34px; margin-top:52px; flex-wrap:wrap;}
+  .hero-stats div strong{display:block; font-family:var(--ff-display); font-size:26px; color:var(--milk-cream);}
+  .hero-stats div span{font-size:12.5px; color:rgba(247,236,221,0.65); letter-spacing:.04em; text-transform:uppercase;}
+  .hero-visual{position:relative; display:flex; justify-content:center; align-items:center;}
+  .cup-illo{width:100%; max-width:340px; filter:drop-shadow(0 30px 50px rgba(0,0,0,0.45));}
+  .scroll-cue{
+    position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:3;
+    color:rgba(247,236,221,0.7); font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{width:1px; height:36px; background:linear-gradient(180deg, rgba(247,236,221,0.8), transparent); animation:scrollcue 1.8s ease-in-out infinite;}
+  @keyframes scrollcue{0%{transform:scaleY(0.3); opacity:.3;}50%{transform:scaleY(1); opacity:1;}100%{transform:scaleY(0.3); opacity:.3;}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-band{background:var(--boba-black); color:var(--milk-cream); overflow:hidden; padding:16px 0; white-space:nowrap;}
+  .marquee-track{display:inline-flex; gap:48px; animation:marquee 32s linear infinite;}
+  .marquee-band:hover .marquee-track{animation-play-state:paused;}
+  .marquee-track span{font-family:var(--ff-display); font-style:italic; font-size:18px; color:var(--milk-cream-2); display:inline-flex; align-items:center; gap:48px;}
+  .marquee-track span::after{content:"●"; color:var(--yuzu-gold); font-size:8px; margin-left:48px;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ---------- MENU ---------- */
+  .menu-section{padding:120px 0 100px; background:var(--milk-cream);}
+  .menu-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .menu-card{
+    background:#fff; border-radius:var(--radius-md); padding:26px; border:1px solid var(--line);
+    transition:transform .3s ease, box-shadow .3s ease; position:relative; overflow:hidden;
+  }
+  .menu-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-soft);}
+  .menu-card .glyph{
+    width:64px; height:64px; border-radius:50%; margin-bottom:20px; display:flex; align-items:center; justify-content:center;
+    font-size:26px;
+  }
+  .g1{background:linear-gradient(135deg,#F4B6C2,#E3A857);}
+  .g2{background:linear-gradient(135deg,#EFE0C9,#C17A3D);}
+  .g3{background:linear-gradient(135deg,#FFD9A0,#E3A857);}
+  .g4{background:linear-gradient(135deg,#E4D1F0,#7C5A8C);}
+  .tag-popular{
+    position:absolute; top:20px; right:20px; background:var(--yuzu-gold); color:var(--boba-black);
+    font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 10px; border-radius:100px;
+  }
+  .menu-card h3{margin-bottom:8px; font-size:19px;}
+  .menu-card p{color:var(--ink-soft); font-size:14px; min-height:56px;}
+  .menu-card .price{margin-top:16px; font-weight:700; font-family:var(--ff-display); font-size:18px; color:var(--tea-amber-dark);}
+  .menu-cta{margin-top:44px; text-align:center;}
+  .menu-note{font-size:12.5px; color:var(--ink-soft); opacity:.75; text-align:center; margin-top:14px;}
+
+  /* ---------- ORDER ONLINE ---------- */
+  .order-section{padding:100px 0; background:var(--plum-deep); color:var(--milk-cream); overflow:hidden; position:relative;}
+  .order-section::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 80% 20%, rgba(227,168,87,0.18), transparent 55%);}
+  .order-grid{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;}
+  .order-grid h2{color:var(--milk-cream);}
+  .order-grid p{color:rgba(247,236,221,0.78); font-size:16.5px; margin:18px 0 30px; max-width:440px;}
+  .order-partners{display:flex; flex-direction:column; gap:14px; max-width:380px;}
+  .partner-btn{
+    display:flex; align-items:center; justify-content:space-between; padding:18px 24px;
+    background:rgba(247,236,221,0.08); border:1px solid rgba(247,236,221,0.2); border-radius:var(--radius-sm);
+    font-weight:700; transition:.3s ease;
+  }
+  .partner-btn:hover{background:var(--yuzu-gold); color:var(--boba-black); border-color:var(--yuzu-gold);}
+  .order-visual{display:flex; justify-content:center;}
+  .order-visual svg{width:100%; max-width:300px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-section{padding:120px 0; background:var(--milk-cream);}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start;}
+  .about-copy p{color:var(--ink-soft); font-size:16.5px; margin-bottom:18px;}
+  .about-copy .signature{font-family:var(--ff-display); font-style:italic; font-size:20px; color:var(--tea-amber-dark); margin-top:10px;}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .stat-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius-md); padding:28px;}
+  .stat-card strong{display:block; font-family:var(--ff-display); font-size:34px; color:var(--boba-black);}
+  .stat-card span{font-size:13px; color:var(--ink-soft); letter-spacing:.02em;}
+
+  /* ---------- WHY CHOOSE ---------- */
+  .why-section{padding:110px 0; background:var(--boba-black); color:var(--milk-cream);}
+  .why-head{max-width:640px; margin-bottom:50px;}
+  .why-head h2{color:var(--milk-cream);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .why-card{padding:30px 24px; border-radius:var(--radius-md); background:rgba(247,236,221,0.05); border:1px solid rgba(247,236,221,0.12); transition:.3s;}
+  .why-card:hover{background:rgba(227,168,87,0.12); border-color:rgba(227,168,87,0.4); transform:translateY(-6px);}
+  .why-card .num{font-family:var(--ff-display); font-style:italic; color:var(--yuzu-gold); font-size:15px; margin-bottom:14px; display:block;}
+  .why-card h3{color:var(--milk-cream); font-size:18.5px; margin-bottom:10px;}
+  .why-card p{color:rgba(247,236,221,0.68); font-size:14.5px;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-section{padding:120px 0; background:var(--milk-cream-2);}
+  .review-top{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:50px;}
+  .rating-block{display:flex; align-items:center; gap:20px;}
+  .rating-num{font-family:var(--ff-display); font-size:56px; color:var(--boba-black);}
+  .stars{color:var(--yuzu-gold); font-size:20px; letter-spacing:2px;}
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .review-card{background:#fff; border-radius:var(--radius-md); padding:30px; border:1px solid var(--line); box-shadow:var(--shadow-soft);}
+  .review-card .stars{margin-bottom:16px; display:block;}
+  .review-card p.quote{font-family:var(--ff-display); font-size:18px; line-height:1.4; color:var(--boba-black); margin-bottom:20px;}
+  .reviewer{display:flex; align-items:center; gap:12px;}
+  .avatar{width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--taro-purple),var(--yuzu-gold)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:14px;}
+  .reviewer span{font-size:13px; color:var(--ink-soft); display:block;}
+  .reviewer strong{font-size:14px;}
+
+  /* ---------- LOCATIONS ---------- */
+  .locations-section{padding:120px 0; background:var(--milk-cream);}
+  .loc-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:stretch;}
+  .loc-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:42px; box-shadow:var(--shadow-soft);}
+  .loc-card h3{margin-bottom:22px;}
+  .loc-row{display:flex; gap:16px; padding:14px 0; border-bottom:1px solid var(--line);}
+  .loc-row:last-of-type{border-bottom:none;}
+  .loc-row .ic{width:20px; text-align:center; color:var(--tea-amber-dark); font-weight:700;}
+  .loc-row div strong{display:block; font-size:14px; margin-bottom:3px;}
+  .loc-row div span{font-size:14px; color:var(--ink-soft);}
+  .loc-actions{display:flex; gap:14px; margin-top:26px; flex-wrap:wrap;}
+  .map-frame{
+    border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--line); min-height:340px;
+    background:
+      linear-gradient(rgba(36,21,18,0.06), rgba(36,21,18,0.06)),
+      repeating-linear-gradient(0deg, rgba(193,122,61,0.08) 0 2px, transparent 2px 42px),
+      repeating-linear-gradient(90deg, rgba(193,122,61,0.08) 0 2px, transparent 2px 42px),
+      var(--milk-cream-2);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .map-pin{
+    width:52px; height:52px; border-radius:50% 50% 50% 0; background:var(--tea-amber-dark); transform:rotate(-45deg);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px -8px rgba(36,21,18,0.5);
+  }
+  .map-pin::after{content:""; width:16px; height:16px; border-radius:50%; background:var(--milk-cream); transform:rotate(45deg);}
+  .map-label{position:absolute; bottom:24px; left:24px; right:24px; background:rgba(255,255,255,0.92); padding:14px 18px; border-radius:var(--radius-sm); font-size:13.5px; font-weight:600;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{padding:120px 0 60px; background:var(--plum-deep-2); color:var(--milk-cream);}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;}
+  .contact-grid h2{color:var(--milk-cream);}
+  .contact-grid > .section-head p{color:rgba(247,236,221,0.75);}
+  .contact-info-list{margin-top:36px; display:flex; flex-direction:column; gap:22px;}
+  .contact-info-list div strong{display:block; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--yuzu-gold); margin-bottom:5px;}
+  .contact-info-list div span{font-size:16px;}
+  .social-row{display:flex; gap:12px; margin-top:30px;}
+  .social-row a{width:42px; height:42px; border-radius:50%; border:1px solid rgba(247,236,221,0.3); display:flex; align-items:center; justify-content:center; font-size:15px; transition:.3s;}
+  .social-row a:hover{background:var(--yuzu-gold); color:var(--boba-black); border-color:var(--yuzu-gold);}
+  .form-card{background:var(--milk-cream); border-radius:var(--radius-lg); padding:42px; color:var(--boba-black);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .field{display:flex; flex-direction:column; gap:7px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft);}
+  .field input, .field select, .field textarea{
+    border:1.5px solid var(--line); border-radius:var(--radius-sm); padding:13px 16px; font-family:var(--ff-body);
+    font-size:14.5px; background:#fff; color:var(--boba-black); outline-offset:2px;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--tea-amber-dark); outline:2px solid rgba(193,122,61,0.25);}
+  .field textarea{resize:vertical; min-height:110px;}
+  .form-note{font-size:12px; color:var(--ink-soft); opacity:.75; margin-top:14px;}
+  .form-success{display:none; background:rgba(193,122,61,0.12); border:1px solid var(--tea-amber-dark); color:var(--tea-amber-dark); padding:16px 20px; border-radius:var(--radius-sm); font-weight:700; font-size:14px; margin-bottom:18px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-section{padding:110px 0; background:var(--milk-cream);}
+  .faq-list{max-width:800px; margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; padding:24px 4px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:20px; font-family:var(--ff-display);
+    font-size:19px; color:var(--boba-black);
+  }
+  .faq-q .plus{font-size:22px; color:var(--tea-amber-dark); transition:transform .3s ease; flex-shrink:0;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{padding:0 4px 24px; color:var(--ink-soft); font-size:15.5px; max-width:680px;}
+
+  /* ---------- NEWSLETTER ---------- */
+  .club-band{background:var(--yuzu-gold); padding:50px 0;}
+  .club-inner{display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;}
+  .club-inner h3{font-size:26px;}
+  .club-form{display:flex; gap:12px; flex-wrap:wrap;}
+  .club-form input{padding:14px 18px; border-radius:100px; border:1.5px solid var(--boba-black); min-width:260px; font-family:var(--ff-body); font-size:14.5px;}
+  .club-form button{border-radius:100px; padding:14px 26px; background:var(--boba-black); color:var(--milk-cream); border:none; font-weight:700; cursor:pointer; transition:.3s;}
+  .club-form button:hover{transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(36,21,18,0.4);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--boba-black); color:rgba(247,236,221,0.7); padding:70px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(247,236,221,0.12);}
+  .footer-grid h4{color:var(--milk-cream); font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:18px;}
+  .footer-grid ul li{margin-bottom:10px; font-size:14.5px;}
+  .footer-grid ul li a:hover{color:var(--yuzu-gold);}
+  .footer-logo{font-family:var(--ff-display); font-size:24px; color:var(--milk-cream); margin-bottom:14px;}
+  .footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:13px; flex-wrap:wrap; gap:12px;}
+
+  /* ---------- SCROLL GAUGE (signature element) ---------- */
+  .pour-gauge{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%); z-index:90; width:14px; height:150px;
+    border:2px solid rgba(36,21,18,0.25); border-radius:0 0 10px 10px; border-top:none; overflow:hidden; background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(4px);
+  }
+  .pour-gauge .fill{
+    position:absolute; bottom:0; left:0; right:0; height:0%;
+    background:linear-gradient(180deg, var(--milk-cream-2) 0%, var(--tea-amber) 55%, var(--boba-black) 100%);
+    transition:height .1s linear;
+  }
+  .pour-gauge .fill::before{content:""; position:absolute; top:6px; left:2px; width:3px; height:3px; border-radius:50%; background:var(--boba-black); opacity:.5;}
+
+  @media (max-width:1024px){
+    .menu-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid, .order-grid, .loc-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero-visual{order:-1; max-width:260px; margin:0 auto;}
+    .hero p.lede{margin-left:auto; margin-right:auto;}
+    .hero-ctas{justify-content:center;}
+    .hero-stats{justify-content:center;}
+    .pour-gauge{display:none;}
+    .review-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:720px){
+    nav.main-nav{position:fixed; top:0; right:0; height:100vh; width:78%; max-width:320px; background:var(--boba-black);
+      flex-direction:column; align-items:flex-start; padding:110px 34px 40px; gap:26px; transform:translateX(100%); transition:transform .4s ease;}
+    nav.main-nav.open{transform:translateX(0);}
+    nav.main-nav a{color:var(--milk-cream); font-size:16px;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .menu-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .club-inner{flex-direction:column; align-items:flex-start;}
+    .footer-grid{grid-template-columns:1fr;}
+    .review-top{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="pour-gauge" aria-hidden="true"><div class="fill" id="pourFill"></div></div>
+
+<header id="siteHeader">
+  <a href="#home" class="logo">AUNTEA JENNY<span>Soho, London</span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order Online</a>
+    <a href="#about">About Us</a>
+    <a href="#locations">Locations</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-cta">
+    <a href="#contact" class="btn btn-ghost" style="display:none" id="ghostBtn">Contact</a>
+    <a href="#order" class="btn btn-primary">Order Online</a>
+  </div>
+  <button class="burger" id="burgerBtn" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="pearls" id="pearlField"></div>
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">★ <b>4.8</b>&nbsp;rating from 321 Google reviews</div>
+        <h1>Tea steeped in tradition,<br><em>poured</em> for today.</h1>
+        <p class="lede">From a single counter in Shanghai to a home on Rupert Street — AUNTEA JENNY hand-crafts modern Oriental tea with real fruit, premium leaves and a wink of global flair.</p>
+        <div class="hero-ctas">
+          <a href="#order" class="btn btn-primary">Order Online →</a>
+          <a href="#menu" class="btn btn-ghost">View Menu</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2013</strong><span>Founded in Shanghai</span></div>
+          <div><strong>9,000+</strong><span>Stores Worldwide</span></div>
+          <div><strong>4.8★</strong><span>321 Google Reviews</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="cup-illo" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="60" y="10" width="10" height="36" rx="5" fill="#F7ECDD" opacity="0.9"/>
+          <path d="M40 60 L180 60 L165 300 Q160 312 148 312 L72 312 Q60 312 55 300 Z" fill="#F7ECDD" opacity="0.14" stroke="#F7ECDD" stroke-opacity="0.5" stroke-width="2"/>
+          <path d="M46 96 L174 96 L162 296 Q158 306 148 306 L72 306 Q62 306 58 296 Z" fill="url(#teaGrad)"/>
+          <defs>
+            <linearGradient id="teaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EFE0C9"/>
+              <stop offset="45%" stop-color="#C17A3D"/>
+              <stop offset="100%" stop-color="#241512"/>
+            </linearGradient>
+          </defs>
+          <circle cx="82" cy="270" r="7" fill="#160B09"/>
+          <circle cx="104" cy="285" r="7" fill="#160B09"/>
+          <circle cx="128" cy="272" r="7" fill="#160B09"/>
+          <circle cx="140" cy="290" r="7" fill="#160B09"/>
+          <circle cx="112" cy="255" r="7" fill="#160B09"/>
+          <rect x="102" y="20" width="8" height="200" rx="4" fill="#F7ECDD"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>Modern Oriental Tea</span><span>Handcrafted Daily</span><span>9,000+ Stores Worldwide</span><span>Est. Shanghai 2013</span><span>Now in Soho, London</span>
+    <span>Modern Oriental Tea</span><span>Handcrafted Daily</span><span>9,000+ Stores Worldwide</span><span>Est. Shanghai 2013</span><span>Now in Soho, London</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Menu</span>
+      <h2>Fan favourites, brewed fresh</h2>
+      <p>A few of the drinks our Soho regulars order on repeat — every cup made to order, every pearl cooked in-house.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <span class="tag-popular">Popular</span>
+        <div class="glyph g1">🍓</div>
+        <h3>Strawberry Daifuku</h3>
+        <p>Fresh strawberry purée, mochi-soft daifuku bites, silky milk tea base.</p>
+        <div class="price">From £5.80</div>
+      </div>
+      <div class="menu-card">
+        <span class="tag-popular">Popular</span>
+        <div class="glyph g2">🍵</div>
+        <h3>Premium Jasmine Tea Latte</h3>
+        <p>Hand-brewed jasmine tea leaves, steamed milk, delicate floral finish.</p>
+        <div class="price">From £5.20</div>
+      </div>
+      <div class="menu-card">
+        <span class="tag-popular">Popular</span>
+        <div class="glyph g3">🥭</div>
+        <h3>Classic Mango Pomelo Sago</h3>
+        <p>Real mango purée, pomelo pearls and coconut sago — a Hong Kong classic.</p>
+        <div class="price">From £5.60</div>
+      </div>
+      <div class="menu-card">
+        <span class="tag-popular">Popular</span>
+        <div class="glyph g4">🍋</div>
+        <h3>Lemon Jasmine Tea Punch</h3>
+        <p>Cold-brewed jasmine tea, fresh lemon and a touch of honey. Bright and cold-brewed.</p>
+        <div class="price">From £4.90</div>
+      </div>
+    </div>
+    <div class="menu-cta"><a href="#order" class="btn btn-outline-dark">See Full Menu &amp; Order</a></div>
+    <p class="menu-note">Prices shown are starting prices for illustration — swap in your live menu and pricing before publishing.</p>
+  </div>
+</section>
+
+<!-- ORDER ONLINE -->
+<section class="order-section" id="order">
+  <div class="wrap order-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--yuzu-gold)">Order Online</span>
+      <h2>Your cup, on its way</h2>
+      <p>Order ahead for pickup on Rupert Street, or get it delivered straight to your door through our delivery partners.</p>
+      <div class="order-partners">
+        <a href="https://aunteajenny.uk" target="_blank" rel="noopener" class="partner-btn">Order Direct — Pickup <span>→</span></a>
+        <a href="#" class="partner-btn">Order on Deliveroo <span>→</span></a>
+        <a href="#" class="partner-btn">Order on Uber Eats <span>→</span></a>
+      </div>
+    </div>
+    <div class="order-visual">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="150" cy="150" r="140" fill="rgba(247,236,221,0.06)"/>
+        <circle cx="150" cy="150" r="100" fill="rgba(227,168,87,0.12)"/>
+        <path d="M110 90 L190 90 L178 230 Q175 240 165 240 L135 240 Q125 240 122 230 Z" fill="#EFE0C9"/>
+        <path d="M116 120 L184 120 L175 226 Q172 233 164 233 L136 233 Q128 233 125 226 Z" fill="#C17A3D"/>
+        <circle cx="140" cy="205" r="6" fill="#241512"/>
+        <circle cx="160" cy="212" r="6" fill="#241512"/>
+        <circle cx="150" cy="196" r="6" fill="#241512"/>
+        <rect x="146" y="60" width="8" height="40" rx="4" fill="#EFE0C9"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">About Us</span>
+      <h2 style="margin:16px 0 22px;">From Shanghai to Soho</h2>
+      <p>Founded in 2013 in Shanghai, AUNTEA JENNY set out to reimagine tea for a modern audience — blending Eastern tradition with a distinctly global point of view.</p>
+      <p>What began as a single tea counter has grown into a name recognised across China and beyond, with a network of more than 9,000 stores. In 2024 we brought that same spirit to Rupert Street, right in the heart of London's Soho.</p>
+      <p>Every cup is still made the way it started: fresh leaves, real fruit, and pearls cooked in-house, every single day.</p>
+      <p class="signature">— The AUNTEA JENNY Team</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><strong>2013</strong><span>Year founded, Shanghai</span></div>
+      <div class="stat-card"><strong>9,000+</strong><span>Stores across China &amp; overseas</span></div>
+      <div class="stat-card"><strong>4.8★</strong><span>Average Google rating</span></div>
+      <div class="stat-card"><strong>1</strong><span>Flagship home in Soho, London</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-section">
+  <div class="wrap">
+    <div class="why-head">
+      <span class="eyebrow" style="color:var(--yuzu-gold)">Why Choose Us</span>
+      <h2>What makes a cup an AUNTEA JENNY cup</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="num">Leaves</span>
+        <h3>Premium tea, brewed fresh</h3>
+        <p>Jasmine and oolong leaves brewed in small batches throughout the day — never syrup concentrate.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">Pearls</span>
+        <h3>Cooked in-house, daily</h3>
+        <p>Tapioca pearls and sago are made fresh in-store every morning, never held over from the day before.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">Fruit</span>
+        <h3>Real fruit, not flavouring</h3>
+        <p>Mango, strawberry and pomelo are prepped from real fruit — you can taste the difference.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">Heritage</span>
+        <h3>Global brand, local care</h3>
+        <p>Backed by a network of 9,000+ stores worldwide, run day-to-day like your favourite local tea shop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="wrap">
+    <div class="review-top">
+      <div>
+        <span class="eyebrow">Customer Reviews</span>
+        <h2 style="margin-top:14px;">Loved by Soho, one cup at a time</h2>
+      </div>
+      <div class="rating-block">
+        <div class="rating-num">4.8</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <span style="font-size:13.5px; color:var(--ink-soft);">Based on 321 Google reviews</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p class="quote">"Delicious bubble tea at affordable prices."</p>
+        <div class="reviewer"><div class="avatar">K</div><div><strong>K.H.</strong><span>Google review</span></div></div>
+      </div>
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p class="quote">"One of the best, most authentic bubble teas I've had."</p>
+        <div class="reviewer"><div class="avatar">J</div><div><strong>Janindra G.</strong><span>Google review</span></div></div>
+      </div>
+      <div class="review-card">
+        <span class="stars">★★★★★</span>
+        <p class="quote">"Worth the trip across town, even in the rain."</p>
+        <div class="reviewer"><div class="avatar">H</div><div><strong>Hungry Panda</strong><span>Google review</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations-section" id="locations">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Locations</span>
+      <h2>Find us on Rupert Street</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <h3>AUNTEA JENNY — Soho</h3>
+        <div class="loc-row"><span class="ic">📍</span><div><strong>Address</strong><span>49 Rupert St, London W1D 7PE, United Kingdom</span></div></div>
+        <div class="loc-row"><span class="ic">🕐</span><div><strong>Hours</strong><span>Open daily · Closes 12am (midnight)</span></div></div>
+        <div class="loc-row"><span class="ic">☎</span><div><strong>Phone</strong><span>+44 7507 896710</span></div></div>
+        <div class="loc-row"><span class="ic">★</span><div><strong>Rating</strong><span>4.8 out of 5 · 321 Google reviews</span></div></div>
+        <div class="loc-actions">
+          <a href="https://maps.google.com/?q=49+Rupert+St,+London+W1D+7PE" target="_blank" rel="noopener" class="btn btn-dark">Get Directions</a>
+          <a href="tel:+447507896710" class="btn btn-outline-dark">Call the Shop</a>
+        </div>
+      </div>
+      <div class="map-frame">
+        <div class="map-pin"></div>
+        <div class="map-label">49 Rupert St, London W1D 7PE — tap "Get Directions" to open in Google Maps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLUB / LEAD CAPTURE -->
+<div class="club-band">
+  <div class="wrap club-inner">
+    <div>
+      <h3>Join the Tea Club</h3>
+      <p style="margin-top:6px; font-weight:600;">Get 10% off your first online order, plus new flavour drops.</p>
+    </div>
+    <form class="club-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓'; this.querySelector('input').value='';">
+      <input type="email" required placeholder="you@email.com" aria-label="Email address">
+      <button type="submit">Get 10% Off</button>
+    </form>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="wrap">
+    <div class="section-head" style="margin-left:auto; margin-right:auto; text-align:center;">
+      <span class="eyebrow" style="justify-content:center;">FAQ</span>
+      <h2>Good to know</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q"><span>Do you offer delivery?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — order pickup directly through our site, or delivery through our partner apps linked in the Order Online section.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Can I customise sugar and ice levels?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Every drink can be adjusted for sugar level and ice, in-store or when ordering online — just let us know at checkout.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Are your pearls made fresh?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes, tapioca pearls and sago are cooked in-house every day — nothing is held over from the day before.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you cater for private events?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>We do — select "Catering &amp; Events" in the contact form below and our team will get back to you with options.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What are your opening hours?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p>We're open daily on Rupert Street, closing at midnight — great for a late-night tea run in Soho.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="wrap contact-grid">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--yuzu-gold)">Contact Us</span>
+      <h2>Say hello</h2>
+      <p>Questions, catering enquiries, or franchise interest — our team usually replies within one business day.</p>
+      <div class="contact-info-list">
+        <div><strong>Visit</strong><span>49 Rupert St, London W1D 7PE</span></div>
+        <div><strong>Call</strong><span>+44 7507 896710</span></div>
+        <div><strong>Online</strong><span>aunteajenny.uk</span></div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.instagram.com/aunteajenny.uk/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://maps.google.com/?q=49+Rupert+St,+London+W1D+7PE" target="_blank" rel="noopener" aria-label="Google Maps">📍</a>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-success" id="formSuccess">Thanks — your message is in. We'll be in touch within one business day.</div>
+      <form id="contactForm" onsubmit="return handleSubmit(event)">
+        <div class="form-row">
+          <div class="field"><label for="fname">Full Name</label><input id="fname" type="text" required placeholder="Jane Doe"></div>
+          <div class="field"><label for="femail">Email</label><input id="femail" type="email" required placeholder="jane@email.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="fphone">Phone (optional)</label><input id="fphone" type="tel" placeholder="+44 7xxx xxxxxx"></div>
+          <div class="field">
+            <label for="fsubject">Enquiry Type</label>
+            <select id="fsubject">
+              <option>General Enquiry</option>
+              <option>Order Question</option>
+              <option>Catering &amp; Events</option>
+              <option>Franchise Interest</option>
+              <option>Feedback</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label for="fmessage">Message</label><textarea id="fmessage" required placeholder="How can we help?"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        <p class="form-note">By submitting, you agree to be contacted about your enquiry. We don't share your details with third parties.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">AUNTEA JENNY</div>
+        <p style="max-width:280px; font-size:14.5px;">Modern Oriental tea, handcrafted daily on Rupert Street, Soho.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Online</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="https://maps.google.com/?q=49+Rupert+St,+London+W1D+7PE" target="_blank" rel="noopener">49 Rupert St, London W1D 7PE</a></li>
+          <li><a href="tel:+447507896710">+44 7507 896710</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/aunteajenny.uk/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://aunteajenny.uk" target="_blank" rel="noopener">aunteajenny.uk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AUNTEA JENNY (UK) Limited. All rights reserved.</span>
+      <span>Handcrafted in Soho, London.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  const ghostBtn = document.getElementById('ghostBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) { header.classList.add('scrolled'); ghostBtn.style.display='inline-flex'; }
+    else { header.classList.remove('scrolled'); ghostBtn.style.display='none'; }
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burgerBtn');
+  const nav = document.getElementById('mainNav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Pearl field generation
+  const pearlField = document.getElementById('pearlField');
+  const pearlCount = window.innerWidth < 720 ? 10 : 18;
+  for (let i = 0; i < pearlCount; i++) {
+    const p = document.createElement('div');
+    p.className = 'pearl';
+    const size = 6 + Math.random() * 12;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    p.style.animationDuration = (10 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 14) + 's';
+    pearlField.appendChild(p);
+  }
+
+  // Pour gauge — fills as user scrolls the page
+  const pourFill = document.getElementById('pourFill');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    pourFill.style.height = pct + '%';
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = 0; });
+      if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  // Contact form handling (demo — replace action with real backend/email service)
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('contactForm').reset();
+    document.getElementById('formSuccess').scrollIntoView({behavior:'smooth', block:'nearest'});
+    return false;
+  }
+</script>
+
+</body>
+</html>
